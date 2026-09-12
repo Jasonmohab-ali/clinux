@@ -97,7 +97,7 @@ async function refresh(manual = false) {
   } catch (error) {
     online = false;
     text('connection', '○ Connection lost');
-    text('error', 'The local service is not reachable. Displayed measurements may be stale. Restart Adem and choose Refresh.');
+    text('error', 'The local service is not reachable. Displayed measurements may be stale. Restart Clinux and choose Refresh.');
     $('error').hidden = false;
     selectionSummary();
   } finally { fetching = false; $('refresh').disabled = false; }
@@ -134,7 +134,7 @@ $('uninstall-confirm').addEventListener('click', async () => {
   if (!packageTarget || busy) return;
   busy = true; $('uninstall-confirm').disabled = true;
   try { await api('/api/uninstall', {id: packageTarget.id, confirmed: true}); $('uninstall-dialog').close(); announce(`${packageTarget.name} removed. Its Flatpak app data was deleted.`); await refreshPackages(); }
-  catch (error) { text('uninstall-error', `${error.message} No package change was confirmed by Adem.`); }
+  catch (error) { text('uninstall-error', `${error.message} No package change was confirmed by Clinux.`); }
   finally { busy = false; }
 });
 $('refresh').addEventListener('click', () => refresh(true));

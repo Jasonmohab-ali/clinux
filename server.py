@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adem: loopback-only Linux process dashboard. Python standard library only."""
+"""Clinux: loopback-only Linux process dashboard. Python standard library only."""
 import argparse
 import hashlib
 import json
@@ -66,7 +66,7 @@ def classify(executable):
         return APPS[name], True, 'Closable after confirmation'
     lower = executable.lower()
     if any(x in lower for x in ('chrome', 'chromium', 'firefox', 'brave', 'msedge')):
-        return name, False, 'Browser stays open so Adem remains reachable'
+        return name, False, 'Browser stays open so Clinux remains reachable'
     if any(x in lower for x in ('codex', 'claude', 'cursor', 'electron')):
         return name, False, 'Work and agent session protected'
     if any(x in lower for x in ('keepass', 'lastpass', 'bitwarden', '1password', 'keyring', 'vault')):
@@ -210,7 +210,7 @@ def package_candidates():
                     packages.append({'id': parts[0][:160], 'name': parts[1][:120], 'version': parts[2][:80] if len(parts) > 2 else '', 'manager': 'flatpak-user', 'removable': True, 'note': 'User install; removal also deletes Flatpak app data after confirmation.'})
     except (OSError, subprocess.TimeoutExpired):
         pass
-    return {'packages': packages, 'managers': {'flatpakUser': bool(packages), 'systemPackageRemoval': False}, 'note': 'Only user-level Flatpak apps are removable here. System packages require a distro-specific administrator flow outside Adem.'}
+    return {'packages': packages, 'managers': {'flatpakUser': bool(packages), 'systemPackageRemoval': False}, 'note': 'Only user-level Flatpak apps are removable here. System packages require a distro-specific administrator flow outside Clinux.'}
 
 
 def uninstall_package(package_id):
@@ -304,11 +304,11 @@ def make_server(port=8765):
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='Adem — local Linux optimizer')
+    parser = argparse.ArgumentParser(description='Clinux — local Linux optimizer')
     parser.add_argument('--port', type=int, default=8765)
     args = parser.parse_args()
     server = make_server(args.port)
-    print(f'Adem listening on http://127.0.0.1:{server.server_port}', flush=True)
+    print(f'Clinux listening on http://127.0.0.1:{server.server_port}', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

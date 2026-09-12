@@ -1,8 +1,8 @@
-# Adem
+# Clinux
 
-Adem is a local, open-source Linux process dashboard. It shows live CPU, RAM, swap, storage and per-user process data, then lets you close selected, recognised desktop apps after an explicit review.
+Clinux is a local, open-source Linux process dashboard. It shows live CPU, RAM, swap, storage and per-user process data, then lets you close selected, recognised desktop apps after an explicit review.
 
-Adem is inspired by [GCleaner Python](https://github.com/gcleaner/gcleaner-python), which describes itself as a fast Ubuntu/Fedora system cleaner written with Python, GTK and GLib/GIO. Adem keeps that review-first cleaner idea, then extends it with a local web dashboard, process identity revalidation, protected sessions, CatchMe context and a no-sudo-by-default safety model. GCleaner Python is a separate GPL-3.0 project; Adem does not copy its source code.
+Clinux is inspired by [GCleaner Python](https://github.com/gcleaner/gcleaner-python), which describes itself as a fast Ubuntu/Fedora system cleaner written with Python, GTK and GLib/GIO. Clinux keeps that review-first cleaner idea, then extends it with a local web dashboard, process identity revalidation, protected sessions, CatchMe context and a no-sudo-by-default safety model. GCleaner Python is a separate GPL-3.0 project; Clinux does not copy its source code.
 
 It is designed for everyday Linux users who want a calmer way to reclaim attention and memory without a cleaner that deletes files behind their back.
 
@@ -16,23 +16,23 @@ It is designed for everyday Linux users who want a calmer way to reclaim attenti
 - No file deletion, cache deletion, sudo, cloud account or external connection.
 - Loopback-only web server with Origin and session-token checks for mutations.
 - Responsive English interface with keyboard support and reduced-motion handling.
-- Optional CatchMe integration exports a bounded, read-only expensive-process snapshot to `~/.catchme/integrations/adem-processes.json`.
+- Optional CatchMe integration exports a bounded, read-only expensive-process snapshot to `~/.catchme/integrations/clinux-processes.json`.
 
 ## Requirements
 
 - Linux with `/proc` and Python 3.9 or newer.
-- Linux 5.3+ with pidfd support is required for closing processes. If pidfd is unavailable, Adem fails closed and does not close anything.
+- Linux 5.3+ with pidfd support is required for closing processes. If pidfd is unavailable, Clinux fails closed and does not close anything.
 - A modern browser. No npm, pip or runtime dependency is needed.
 
 ## Install
 
 ```bash
-tar -xzf adem-linux.tar.gz
-cd adem-linux
+tar -xzf clinux-linux.tar.gz
+cd clinux-linux
 bash install.sh
 ```
 
-The installer copies Adem to `~/.local/share/adem-optimizer`, registers a per-user systemd service and adds **Adem — Linux optimizer** to the application menu. It does not require sudo. Open <http://127.0.0.1:8765> or launch it from the application menu.
+The installer copies Clinux to `~/.local/share/clinux-optimizer`, registers a per-user systemd service and adds **Clinux — Linux optimizer** to the application menu. It does not require sudo. Open <http://127.0.0.1:8765> or launch it from the application menu.
 
 To run without installing:
 
@@ -51,9 +51,9 @@ When CatchMe is installed locally, the installer enables a per-user timer that r
 1. Select recognised apps in **Apps & processes**.
 2. Choose **Review & close selection**.
 3. Save your work and read the list in the confirmation dialog.
-4. Confirm. Adem re-checks the process identity and sends SIGTERM only to processes owned by your user.
+4. Confirm. Clinux re-checks the process identity and sends SIGTERM only to processes owned by your user.
 
-An app may not show a save prompt. Self-restarting services can return. RSS may count shared memory more than once, and closing an app does not guarantee a speed improvement. Adem reports what happened; it does not invent an optimisation score.
+An app may not show a save prompt. Self-restarting services can return. RSS may count shared memory more than once, and closing an app does not guarantee a speed improvement. Clinux reports what happened; it does not invent an optimisation score.
 
 Only explicit names in `APPS` are closable. If your distribution uses a different executable name, the process stays protected until that name is reviewed and added.
 
@@ -77,7 +77,7 @@ The test suite starts only a disposable copy of `sleep` named `vlc`; it never cl
 
 ## Security model
 
-Adem is a local desktop utility, not a sandbox. Code running as your Linux user can already inspect or signal your processes. The loopback server protects against ordinary cross-site requests and refuses cross-origin mutation requests, but it cannot protect against malware running as your user.
+Clinux is a local desktop utility, not a sandbox. Code running as your Linux user can already inspect or signal your processes. The loopback server protects against ordinary cross-site requests and refuses cross-origin mutation requests, but it cannot protect against malware running as your user.
 
 The process plan records PID, executable, UID and start time, then revalidates them before signalling. Plans expire after 60 seconds and can only be used once. No passwords, vault data, browser databases or file contents are read.
 
@@ -85,4 +85,4 @@ Please report security issues privately through GitHub Security Advisories rathe
 
 ## License
 
-Adem is released under the MIT License. See [LICENSE](LICENSE).
+Clinux is released under the MIT License. See [LICENSE](LICENSE).
